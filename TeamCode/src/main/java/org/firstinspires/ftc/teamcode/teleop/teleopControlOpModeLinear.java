@@ -109,18 +109,18 @@ public class teleopControlOpModeLinear extends LinearOpMode {
 
 
             // Triggers are analog; comparing to TRIGGER_THRESHOLD treats them as a digital button.
-            boolean intakeInButton  = gamepad1.left_trigger > TRIGGER_THRESHOLD;
-            boolean intakeOutButton = gamepad1.left_bumper;
+            boolean intakeInButton  = gamepad2.left_trigger > TRIGGER_THRESHOLD;
+            boolean intakeOutButton = gamepad2.left_bumper;
             // && means AND — both must be true. If both are held, cancel the inward command.
             if (intakeInButton && intakeOutButton) {
                 intakeInButton = false;
             }
 
-            boolean catapult4ballUpButton = gamepad1.right_trigger > TRIGGER_THRESHOLD;
-            boolean catapultDownButton    = gamepad1.right_bumper;
-            boolean catapult3ballUpButton = gamepad1.triangle;
-            boolean catapult2ballUpButton = gamepad1.circle;
-            boolean catapult1ballUpButton = gamepad1.cross;
+            boolean catapult4ballUpButton = gamepad2.right_trigger > TRIGGER_THRESHOLD;
+            boolean catapultDownButton    = gamepad2.right_bumper;
+            boolean catapult3ballUpButton = gamepad2.triangle;
+            boolean catapult2ballUpButton = gamepad2.circle;
+            boolean catapult1ballUpButton = gamepad2.cross;
             // If the down button is held, cancel all launch buttons to prevent conflicts.
             if (catapultDownButton) {
                 catapult4ballUpButton = false;

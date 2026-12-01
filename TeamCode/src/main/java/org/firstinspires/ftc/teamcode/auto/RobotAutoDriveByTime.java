@@ -99,7 +99,8 @@ public class RobotAutoDriveByTime extends LinearOpMode {
         leftBack.setPower(FORWARD_SPEED);
         rightBack.setPower(-FORWARD_SPEED);
         runtime.reset();
-        while (opModeIsActive() && (runtime.seconds() < 1.5)) //2-5 in from RIGHT side {
+        while (opModeIsActive() && (runtime.seconds() < 1.5)) //2-5 in from RIGHT side
+             {
             telemetry.addData("Path", "Leg 1: %4.1f S Elapsed", runtime.seconds());
             telemetry.update();
         }
