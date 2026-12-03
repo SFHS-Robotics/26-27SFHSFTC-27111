@@ -8,7 +8,7 @@
  *  Changes will be overwritten when regenerated.                *
  * ============================================================= */
 
-package org.firstinspires.ftc.teamcode.auto.ShootAndDrivePPRed;
+package org.firstinspires.ftc.teamcode.auto.ShootAndDrivePP;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
@@ -24,18 +24,23 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.turtletracerlib.auto.Alliance;
+import com.turtletracerlib.auto.AutoContext;
+import com.turtletracerlib.auto.AutoSelection;
+import com.turtletracerlib.auto.MirrorPolicy;
 import com.turtletracerlib.pathing.NamedCommands;
 import com.turtletracerlib.pathing.ProgressTracker;
 import java.io.IOException;
 
 /**
  * Call {@code Scheduler.reset();} in init(), start it with
- * {@code new AutoPath(follower, hardwareMap).command().schedule();}, and call
+ * {@code new AutoPath(follower, hardwareMap, ctx).command().schedule();}, and call
  * {@code follower.update();} and {@code Scheduler.execute();} every loop.
  */
 public class AutoPath {
 
     private final Follower follower;
+    private final AutoContext ctx; // The driver's alliance, for paths drawn for RED
     private final PoseFactory p = PoseFactory.degrees();
     private ProgressTracker tracker;
 
@@ -47,15 +52,24 @@ public class AutoPath {
     // Path chains
     private Path startPointTODriveToShoot;
 
-    public AutoPath(final Follower follower, HardwareMap hw) throws IOException {
+    public AutoPath(
+            final Follower follower,
+            HardwareMap hw,
+            AutoContext autoContext
+    ) throws IOException {
         this.follower = follower;
+        // Drawn for the red alliance, and mirrored when the driver picks the other one.
+        this.ctx = autoContext
+                .drawnFor(Alliance.RED)
+                .mirroring(MirrorPolicy.FOLLOW_ALLIANCE);
+        AutoSelection.record(ctx); // The alliance it runs for, and whether it's mirrored, for TeleOp
 
         tracker = new ProgressTracker(follower, null);
 
         // Load poses
-        startPoint = p.of(63.000, 10.000, 90);
-        DriveToShoot = p.of(17.007, 102.130, 90);
-        DriveToShoot_line0_control1 = p.of(17.228, 36.816, 0.0);
+        startPoint = ctx.pose(p.of(63.000, 10.000, 90));
+        DriveToShoot = ctx.pose(p.of(17.007, 102.130, 90));
+        DriveToShoot_line0_control1 = ctx.pose(p.of(17.228, 36.816, 0.0));
 
         follower.setPose(startPoint);
     }
@@ -63,9 +77,9 @@ public class AutoPath {
     public void buildPaths() {
         startPointTODriveToShoot = curve(
                 startPoint,
-                p.of(17.228, 36.816, 0.0),
+                DriveToShoot_line0_control1,
                 DriveToShoot
-        ).constant(Math.toRadians(90));
+        ).constant(ctx.heading(Math.toRadians(90)));
     }
 
     public Command command() {

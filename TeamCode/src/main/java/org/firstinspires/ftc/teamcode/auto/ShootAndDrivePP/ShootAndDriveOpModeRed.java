@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.auto.ShootAndDrivePPRed;
+package org.firstinspires.ftc.teamcode.auto.ShootAndDrivePP;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -7,13 +7,17 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.turtletracerlib.auto.Alliance;
+import com.turtletracerlib.auto.AutoContext;
+import com.turtletracerlib.auto.MirrorAxes;
 
 import org.firstinspires.ftc.teamcode.auto.AutoCommands;
+import org.firstinspires.ftc.teamcode.auto.ShootAndDrivePP.AutoPath;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.io.IOException;
 
-@Autonomous(name = "Shoot and Drive", group = "Autonomous")
+@Autonomous(name = "Shoot and Drive Red", group = "Autonomous")
 @Configurable // Panels support (optional)
 public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opmode.OpMode {
 
@@ -36,7 +40,7 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
 
         // 4. Build the exported Turtle Tracer Ivy command (do NOT schedule yet)
         try {
-            AutoPath autoPath = new AutoPath(follower, hardwareMap);
+            AutoPath autoPath = new AutoPath(follower, hardwareMap, AutoContext.forAlliance(Alliance.RED, Alliance.RED)); // 1st arg is the allience the opmode is for, 2nd arg is the one the path was made for
             autoCommand = autoPath.command();
         } catch (IOException e) {
             throw new RuntimeException("Failed to initialize AutoPath", e);

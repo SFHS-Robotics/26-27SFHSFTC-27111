@@ -1,0 +1,117 @@
+{
+  "startPoint": {
+    "x": 63,
+    "y": 10,
+    "heading": "constant",
+    "degrees": 0,
+    "locked": false
+  },
+  "lines": [
+    {
+      "id": "line-mx757eep-rqknpy",
+      "name": "DriveToShoot",
+      "endPoint": {
+        "x": 17.007,
+        "y": 102.13,
+        "heading": "constant",
+        "startDeg": 90,
+        "endDeg": 90,
+        "degrees": 90
+      },
+      "controlPoints": [
+        {
+          "x": 17.228,
+          "y": 36.816
+        }
+      ],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "wait",
+      "id": "mx759wqv-nuuer1",
+      "name": "",
+      "durationMs": 1000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mx759zbt-hch2ey",
+          "name": "FireAndHold",
+          "type": "temporal",
+          "position": 0,
+          "time": 0,
+          "endTime": 0,
+          "poseX": 63,
+          "poseY": 10,
+          "poseHeading": 0,
+          "waitId": "mx759wqv-nuuer1"
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx757eep-rqknpy"
+    }
+  ],
+  "extraData": {}
+}
