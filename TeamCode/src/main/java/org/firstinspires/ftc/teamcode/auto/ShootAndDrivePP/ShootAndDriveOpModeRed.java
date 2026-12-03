@@ -10,9 +10,11 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.turtletracerlib.auto.Alliance;
 import com.turtletracerlib.auto.AutoContext;
 import com.turtletracerlib.auto.MirrorAxes;
+import com.turtletracerlib.pathing.NamedCommands;
 
 import org.firstinspires.ftc.teamcode.auto.AutoCommands;
 import org.firstinspires.ftc.teamcode.auto.ShootAndDrivePP.AutoPath;
+import org.firstinspires.ftc.teamcode.hardware.Catapult;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.io.IOException;
@@ -24,6 +26,7 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
     private Follower follower;
     private Command autoCommand;
     private TelemetryManager panelsTelemetry;
+    private Catapult catapult;
 
     @Override
     public void init() {
@@ -48,6 +51,9 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
 
         panelsTelemetry.debug("Status", "Initialized");
         panelsTelemetry.update(telemetry);
+        NamedCommands.listAllCommands(telemetry);
+        telemetry.update();
+        catapult = new Catapult(hardwareMap);
     }
 
     @Override
@@ -55,7 +61,10 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
         // 5. Schedule the command ONLY when Play is pressed
         if (autoCommand != null) {
             autoCommand.schedule();
+            catapult.fireAndHold().schedule();
         }
+
+
     }
 
     @Override

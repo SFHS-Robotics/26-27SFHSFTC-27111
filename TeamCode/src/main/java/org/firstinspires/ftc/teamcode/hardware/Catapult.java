@@ -2,12 +2,15 @@ package org.firstinspires.ftc.teamcode.hardware;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 public class Catapult {
     private final DcMotorEx catapult1;
     private final DcMotorEx catapult2;
@@ -38,8 +41,7 @@ public class Catapult {
     public Command fireAndHold() {
         return sequential(
                 fire(),
-                returnDown(),
-                hold()
+                returnDown()
         );
     }
 

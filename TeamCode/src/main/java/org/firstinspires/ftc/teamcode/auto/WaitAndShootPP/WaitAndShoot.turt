@@ -1,0 +1,122 @@
+{
+  "startPoint": {
+    "x": 61,
+    "y": 134,
+    "heading": "constant",
+    "degrees": 0,
+    "locked": false
+  },
+  "lines": [
+    {
+      "id": "line-mx7mzwlj-h8com4",
+      "name": "DriveToPark",
+      "endPoint": {
+        "x": 13,
+        "y": 105,
+        "heading": "constant",
+        "startDeg": -90,
+        "endDeg": 90,
+        "degrees": -90
+      },
+      "controlPoints": [
+        {
+          "x": 70,
+          "y": 103
+        }
+      ],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "wait",
+      "id": "mx7n1rtf-tz21cg",
+      "name": "",
+      "durationMs": 10000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mx7n3kk1-c43u5z",
+          "name": "FireAndHold",
+          "type": "temporal",
+          "position": 1,
+          "time": 10000,
+          "endTime": 10000,
+          "poseX": 61,
+          "poseY": 134,
+          "poseHeading": 0,
+          "waitId": "mx7n1rtf-tz21cg"
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx7mzwlj-h8com4"
+    }
+  ],
+  "extraData": {
+    "allianceMirroring": {
+      "drawnFor": "RED",
+      "mirror": false
+    }
+  }
+}
