@@ -1,0 +1,13 @@
+package org.firstinspires.ftc.teamcode.auto;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.turtletracerlib.pathing.NamedCommands;
+import org.firstinspires.ftc.teamcode.hardware.Catapult;
+
+public class AutoCommands {
+    public static void register(HardwareMap hardwareMap) {
+        Catapult catapult = new Catapult(hardwareMap);
+
+        NamedCommands.registerCommand("FireAndHold", catapult::fireAndHold);
+    }
+}

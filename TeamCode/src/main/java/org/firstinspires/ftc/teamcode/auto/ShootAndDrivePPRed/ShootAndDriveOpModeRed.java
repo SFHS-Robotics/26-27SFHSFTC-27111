@@ -1,0 +1,75 @@
+package org.firstinspires.ftc.teamcode.auto.ShootAndDrivePPRed;
+
+import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+
+import org.firstinspires.ftc.teamcode.auto.AutoCommands;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.io.IOException;
+
+@Autonomous(name = "Shoot and Drive", group = "Autonomous")
+@Configurable // Panels support (optional)
+public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opmode.OpMode {
+
+    private Follower follower;
+    private Command autoCommand;
+    private TelemetryManager panelsTelemetry;
+
+    @Override
+    public void init() {
+        panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+
+        // 1. Reset Ivy's scheduler so nothing carries over from previous runs
+        Scheduler.reset();
+
+        // 2. Register all Turtle Tracer event marker commands BEFORE building AutoPath
+        AutoCommands.register(hardwareMap);
+
+        // 3. Initialize Pedro Pathing follower
+        follower = Constants.create(hardwareMap);
+
+        // 4. Build the exported Turtle Tracer Ivy command (do NOT schedule yet)
+        try {
+            AutoPath autoPath = new AutoPath(follower, hardwareMap);
+            autoCommand = autoPath.command();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to initialize AutoPath", e);
+        }
+
+        panelsTelemetry.debug("Status", "Initialized");
+        panelsTelemetry.update(telemetry);
+    }
+
+    @Override
+    public void start() {
+        // 5. Schedule the command ONLY when Play is pressed
+        if (autoCommand != null) {
+            autoCommand.schedule();
+        }
+    }
+
+    @Override
+    public void loop() {
+        // 6. Update both Pedro Pathing and Ivy's Command Scheduler every loop
+        follower.update();
+        Scheduler.execute();
+
+        // Telemetry for Driver Station & Panels
+        panelsTelemetry.debug("X", follower.pose().x());
+        panelsTelemetry.debug("Y", follower.pose().y());
+        panelsTelemetry.debug("Heading", follower.pose().heading());
+        panelsTelemetry.update(telemetry);
+    }
+
+    @Override
+    public void stop() {
+        // 7. Cleanly cancel active commands (like hold) when auto ends
+        Scheduler.reset();
+    }
+}
