@@ -54,7 +54,7 @@ private Catapult catapult;
   ) throws IOException {
     this.follower = follower;
     // Drawn for the red alliance, and mirrored when the driver picks the other one.
-    catapult = new Catapult(hw);
+    catapult = new Catapult(hw); // hack to force catapult to shoot without the tracker. TODO:Remove
 
 
     tracker = new ProgressTracker(follower, null);
@@ -66,7 +66,7 @@ private Catapult catapult;
 
     // Load poses
     startPoint = ctx.pose(p.of(61.000, 134.000, -90));
-    DriveToPark = ctx.pose(p.of(11, 116, 0));
+    DriveToPark = ctx.pose(p.of(14, 125, 0));
     DriveToPark_line0_control1 = ctx.pose(p.of(70.000, 103.000, 0.0));
 
     follower.setPose(startPoint);
@@ -88,7 +88,7 @@ private Catapult catapult;
             Commands.instant(() -> {
               //tracker.registerEvent("FireAndHold", 0.000);
               //tracker.executeEvent("FireAndHold");
-              catapult.fireAndHold().schedule();
+              catapult.fireAndHold().schedule(); // hack to schedule it directly
             }),
             Commands.waitMs(500),
             PedroCommands.follow(follower, startPointTODriveToPark)

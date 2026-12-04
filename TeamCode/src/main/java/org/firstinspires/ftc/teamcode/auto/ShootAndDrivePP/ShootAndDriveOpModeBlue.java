@@ -56,7 +56,7 @@ public class ShootAndDriveOpModeBlue extends com.qualcomm.robotcore.eventloop.op
         // 5. Schedule the command ONLY when Play is pressed
         if (autoCommand != null) {
             autoCommand.schedule();
-            catapult.fireAndHold().schedule();
+            catapult.fireAndHold().schedule(); // Todo: remove hack and schedule properly
         }
     }
 

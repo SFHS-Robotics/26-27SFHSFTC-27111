@@ -68,7 +68,7 @@ public class AutoPath {
 
         // Load poses
         startPoint = ctx.pose(p.of(63.000, 10.000, 90));
-        DriveToShoot = ctx.pose(p.of(17.007, 102.130, 0));
+        DriveToShoot = ctx.pose(p.of(19, 95, 0));
         DriveToShoot_line0_control1 = ctx.pose(p.of(17.228, 36.816, 0.0));
 
         follower.setPose(startPoint);

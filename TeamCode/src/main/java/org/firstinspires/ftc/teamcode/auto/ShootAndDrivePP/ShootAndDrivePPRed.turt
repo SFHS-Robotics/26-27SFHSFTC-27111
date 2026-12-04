@@ -18,8 +18,8 @@
       "id": "line-mx757eep-rqknpy",
       "name": "DriveToShoot",
       "endPoint": {
-        "x": 17.007,
-        "y": 102.13,
+        "x": 19,
+        "y": 95,
         "heading": "linear",
         "startDeg": 90,
         "endDeg": 0,
