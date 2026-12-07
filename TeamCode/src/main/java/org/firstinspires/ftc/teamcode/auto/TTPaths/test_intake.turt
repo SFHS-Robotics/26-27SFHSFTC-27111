@@ -1,0 +1,194 @@
+{
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
+  "startPoint": {
+    "x": 61,
+    "y": 134,
+    "heading": "linear",
+    "locked": false,
+    "startDeg": -90,
+    "endDeg": -90
+  },
+  "lines": [
+    {
+      "id": "line-mx7mzwlj-h8com4",
+      "name": "DriveToPark",
+      "endPoint": {
+        "x": 13,
+        "y": 105,
+        "heading": "constant",
+        "startDeg": -90,
+        "endDeg": 90,
+        "degrees": -90
+      },
+      "controlPoints": [
+        {
+          "x": 70,
+          "y": 103
+        }
+      ],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    },
+    {
+      "id": "mxdrlvng-1u5gch",
+      "name": "TestShot",
+      "endPoint": {
+        "x": 61,
+        "y": 118.83152085700374,
+        "heading": "constant",
+        "degrees": -90
+      },
+      "controlPoints": [],
+      "color": "#C9BC5A",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    },
+    {
+      "id": "mxdrnayy-x30e8t",
+      "name": "TestDrive",
+      "endPoint": {
+        "x": 13,
+        "y": 105,
+        "heading": "constant",
+        "degrees": -90
+      },
+      "controlPoints": [],
+      "color": "#A9B5D5",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "wait",
+      "id": "mx7n1rtf-tz21cg",
+      "name": "",
+      "durationMs": 10000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mx7n3kk1-c43u5z",
+          "name": "FireAndHold",
+          "type": "parametric",
+          "position": 1,
+          "time": 10000,
+          "endTime": 10000,
+          "poseX": 61,
+          "poseY": 134,
+          "poseHeading": 0,
+          "waitId": "mx7n1rtf-tz21cg"
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mx7mzwlj-h8com4"
+    },
+    {
+      "kind": "path",
+      "lineId": "mxdrlvng-1u5gch"
+    },
+    {
+      "kind": "wait",
+      "id": "mxdrqgjh-596siz",
+      "name": "",
+      "durationMs": 1000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mxdrqkmo-monuvl",
+          "name": "FireAndHold",
+          "type": "temporal",
+          "position": 1.5987211554602254e-14,
+          "time": 14455.4312980771,
+          "endTime": 14455.4312980771,
+          "poseX": 61,
+          "poseY": 118.83,
+          "poseHeading": 0,
+          "waitId": "mxdrqgjh-596siz"
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "lineId": "mxdrnayy-x30e8t"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "extraData": {
+    "allianceMirroring": {
+      "drawnFor": "RED",
+      "mirror": true
+    }
+  }
+}
