@@ -26,7 +26,7 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
     private Follower follower;
     private Command autoCommand;
     private TelemetryManager panelsTelemetry;
-    private Catapult catapult;
+
 
     @Override
     public void init() {
@@ -53,7 +53,6 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
         panelsTelemetry.update(telemetry);
         NamedCommands.listAllCommands(telemetry);
         telemetry.update();
-        catapult = new Catapult(hardwareMap);
     }
 
     @Override
@@ -61,7 +60,6 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
         // 5. Schedule the command ONLY when Play is pressed
         if (autoCommand != null) {
             autoCommand.schedule();
-            catapult.fireAndHold().schedule(); // Todo: remove hack and schedule properly
         }
 
 

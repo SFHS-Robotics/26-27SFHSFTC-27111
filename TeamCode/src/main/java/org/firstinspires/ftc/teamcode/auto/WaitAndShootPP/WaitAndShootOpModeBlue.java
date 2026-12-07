@@ -41,7 +41,7 @@ public class WaitAndShootOpModeBlue extends com.qualcomm.robotcore.eventloop.opm
 
         // 4. Build the exported Turtle Tracer Ivy command (do NOT schedule yet)
         try {
-            AutoPath autoPath = new AutoPath(follower, hardwareMap, AutoContext.forAlliance(Alliance.BLUE, Alliance.RED)); // 1st arg is the allience the opmode is for, 2nd arg is the one the path was made for
+            AutoPath autoPath = new AutoPath(follower, hardwareMap,     AutoContext.forAlliance(Alliance.BLUE, Alliance.RED)); // 1st arg is the allience the opmode is for, 2nd arg is the one the path was made for
             autoCommand = autoPath.command();
         } catch (IOException e) {
             throw new RuntimeException("Failed to initialize AutoPath", e);

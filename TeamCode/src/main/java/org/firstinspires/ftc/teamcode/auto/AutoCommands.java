@@ -8,7 +8,7 @@ public class AutoCommands {
     public static void register(HardwareMap hardwareMap) {
         Catapult catapult = new Catapult(hardwareMap);
 
-        NamedCommands.registerCommand("FireAndHold", catapult::fireAndHold); // AI hallucination failed me
-        //NamedCommands.registerCommand("FireAndHold", () -> catapult.fireAndHold().schedule()); - TODO: update this to use vizuallizer marker
+        //NamedCommands.registerCommand("FireAndHold", catapult::fireAndHold); // AI hallucination failed me
+        NamedCommands.registerCommand("FireAndHold", () -> catapult.fireAndHold().schedule());
     }
 }

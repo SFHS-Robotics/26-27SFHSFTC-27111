@@ -86,9 +86,9 @@ private Catapult catapult;
 
             Commands.waitMs(10000),
             Commands.instant(() -> {
-              //tracker.registerEvent("FireAndHold", 0.000);
-              //tracker.executeEvent("FireAndHold");
-              catapult.fireAndHold().schedule(); // hack to schedule it directly
+              tracker.registerEvent("FireAndHold", 0.000);
+              tracker.executeEvent("FireAndHold");
+
             }),
             Commands.waitMs(500),
             PedroCommands.follow(follower, startPointTODriveToPark)
