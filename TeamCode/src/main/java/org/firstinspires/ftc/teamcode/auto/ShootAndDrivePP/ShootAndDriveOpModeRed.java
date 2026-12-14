@@ -12,6 +12,7 @@ import com.turtletracerlib.auto.AutoContext;
 import com.turtletracerlib.auto.MirrorAxes;
 import com.turtletracerlib.pathing.NamedCommands;
 
+import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.auto.AutoCommands;
 import org.firstinspires.ftc.teamcode.auto.ShootAndDrivePP.AutoPath;
 import org.firstinspires.ftc.teamcode.hardware.Catapult;
@@ -26,6 +27,7 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
     private Follower follower;
     private Command autoCommand;
     private TelemetryManager panelsTelemetry;
+    private AutoContext ctx;
 
 
     @Override
@@ -42,6 +44,8 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
         follower = Constants.create(hardwareMap);
 
         // 4. Build the exported Turtle Tracer Ivy command (do NOT schedule yet)
+        this.ctx = AutoContext.forAlliance(Alliance.RED, Alliance.RED);
+
         try {
             AutoPath autoPath = new AutoPath(follower, hardwareMap, AutoContext.forAlliance(Alliance.RED, Alliance.RED)); // 1st arg is the allience the opmode is for, 2nd arg is the one the path was made for
             autoCommand = autoPath.command();
@@ -80,6 +84,10 @@ public class ShootAndDriveOpModeRed extends com.qualcomm.robotcore.eventloop.opm
 
     @Override
     public void stop() {
+        if (follower != null) {
+            OpModeStorage.autonomousEndPose = follower.pose();
+            OpModeStorage.autoContext = ctx;
+        }
         // 7. Cleanly cancel active commands (like hold) when auto ends
         Scheduler.reset();
     }
