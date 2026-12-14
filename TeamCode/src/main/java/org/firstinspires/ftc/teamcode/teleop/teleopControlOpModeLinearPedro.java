@@ -212,13 +212,6 @@ public class teleopControlOpModeLinearPedro extends LinearOpMode {
 // ============================================================
 // WRITE EFFECTORS
 // ============================================================
-
-            /*OmniDrivePedro drive = new OmniDrivePedro(this);
-            drive.driveFirstPerson(
-                    -gamepad1.left_stick_y,
-                    gamepad1.left_stick_x,
-                    gamepad1.right_stick_x
-            );*/
             DrivePowers powers = ManualDrive.fieldCentric(
                     -gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
