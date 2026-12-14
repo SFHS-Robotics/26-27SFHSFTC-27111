@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
+
+import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.hardware.OmniDrivePedro;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -105,6 +108,8 @@ public class teleopControlOpModeLinearPedro extends LinearOpMode {
         // Pause here until the driver presses START on the Driver Station.
         waitForStart();
         runtime.reset();
+        follower.setPose(OpModeStorage.mirrorPose(OpModeStorage.autonomousEndPose));
+        follower.update();
 
 
         // opModeIsActive() returns false when the driver presses STOP, ending the loop.
@@ -219,10 +224,21 @@ public class teleopControlOpModeLinearPedro extends LinearOpMode {
                     -gamepad1.left_stick_x,
                     -gamepad1.right_stick_x,
                     follower.pose().heading()
+
             );
 
             ManualDrive.driveOrHold(follower, powers);
+            if (gamepad1.optionsWasPressed()) {
+                Pose cornerPose = new Pose(10, 135, Math.toRadians(0));
+                // On the fly Pose creation, we dont recommend this for Autonomous. Only accepts radians for heading
+                follower.setPose(cornerPose); // overrides our pose
+                follower.hold(cornerPose);
+
+            }
             follower.update();
+
+
+
 
 
             intake.setPower(intakePower);
@@ -238,6 +254,7 @@ public class teleopControlOpModeLinearPedro extends LinearOpMode {
             telemetry.addData("Intake", "%4.2f", intake.getPower());
             telemetry.addData("Catapult MODE", "%s", catapult_mode_str);
             telemetry.addData("Shot power", "%4.2f", catapultActivePower);
+            telemetry.addData("Current Heading", "%4.2f", follower.pose().heading());
             telemetry.update();
         }
     }

@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.turtletracerlib.auto.Alliance;
 import com.turtletracerlib.auto.AutoContext;
 
+import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.auto.AutoCommands;
 import org.firstinspires.ftc.teamcode.auto.WaitAndShootPP.AutoPath;
 import org.firstinspires.ftc.teamcode.hardware.Catapult;
@@ -25,8 +26,7 @@ public class WaitAndShootOpModeBlue extends com.qualcomm.robotcore.eventloop.opm
     private Command autoCommand;
     private TelemetryManager panelsTelemetry;
     private Catapult catapult;
-
-    @Override
+    private AutoContext ctx;
     public void init() {
         panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -40,6 +40,7 @@ public class WaitAndShootOpModeBlue extends com.qualcomm.robotcore.eventloop.opm
         follower = Constants.create(hardwareMap);
 
         // 4. Build the exported Turtle Tracer Ivy command (do NOT schedule yet)
+        this.ctx = AutoContext.forAlliance(Alliance.BLUE, Alliance.RED);
         try {
             AutoPath autoPath = new AutoPath(follower, hardwareMap,     AutoContext.forAlliance(Alliance.BLUE, Alliance.RED)); // 1st arg is the allience the opmode is for, 2nd arg is the one the path was made for
             autoCommand = autoPath.command();
@@ -74,7 +75,12 @@ public class WaitAndShootOpModeBlue extends com.qualcomm.robotcore.eventloop.opm
 
     @Override
     public void stop() {
+        if (follower != null) {
+            OpModeStorage.autonomousEndPose = follower.pose();
+            OpModeStorage.autoContext = ctx;
+        }
         //reset the queue
+
         Scheduler.reset();
     }
 }
